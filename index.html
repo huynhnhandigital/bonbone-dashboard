@@ -1,0 +1,413 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.hdr{padding:20px 24px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.hdr-title{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.hdr-sub{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.hdr-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:var(--border-radius-md);border:0.5px solid}
+.badge-fb{background:#e6f1fb;color:#0c447c;border-color:#b5d4f4}
+.badge-gg{background:#faeeda;color:#633806;border-color:#fac775}
+.badge-sp{background:#faece7;color:#712b13;border-color:#f5c4b3}
+.badge-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border-color:var(--color-border-tertiary)}
+.sec{padding:16px 24px}
+.sec-lbl{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:10px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.kpi-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.kpi-val{font-size:21px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.kpi-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.chip{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:3px;margin-top:5px}
+.chip-up{background:#eaf3de;color:#27500a}
+.chip-down{background:#fcebeb;color:#791f1f}
+.chip-mid{background:#faeeda;color:#633806}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:0 24px}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.chart-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.chart-sub{font-size:11px;color:var(--color-text-secondary);margin-bottom:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.channel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ch-card{border-radius:var(--border-radius-lg);padding:14px;border:0.5px solid}
+.ch-fb{background:#e6f1fb;border-color:#b5d4f4}
+.ch-gg{background:#faeeda;border-color:#fac775}
+.ch-sp{background:#faece7;border-color:#f5c4b3}
+.ch-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ch-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
+.ch-icon-fb{background:#185FA5;color:#fff}
+.ch-icon-gg{background:#BA7517;color:#fff}
+.ch-icon-sp{background:#D85A30;color:#fff}
+.ch-name{font-size:13px;font-weight:500}
+.ch-name-fb{color:#0c447c}
+.ch-name-gg{color:#633806}
+.ch-name-sp{color:#712b13}
+.ch-row{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:0.5px solid}
+.ch-row-fb{border-color:rgba(24,95,165,0.15)}
+.ch-row-gg{border-color:rgba(186,117,23,0.15)}
+.ch-row-sp{border-color:rgba(216,90,48,0.15)}
+.ch-row:last-child{border-bottom:none}
+.ch-metric-lbl{font-size:11px}
+.ch-metric-lbl-fb{color:#185FA5}
+.ch-metric-lbl-gg{color:#BA7517}
+.ch-metric-lbl-sp{color:#993c1d}
+.ch-metric-val{font-size:12px;font-weight:500}
+.ch-metric-val-fb{color:#0c447c}
+.ch-metric-val-gg{color:#633806}
+.ch-metric-val-sp{color:#712b13}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.tbl th{font-size:10px;font-weight:500;color:var(--color-text-secondary);padding:6px 8px;text-align:right;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:7px 8px;text-align:right;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.tbl td:first-child{text-align:left;font-weight:500;color:var(--color-text-secondary)}
+.tbl tr:last-child td{border-bottom:none}
+.roas-bar-wrap{background:var(--color-background-secondary);border-radius:3px;height:7px;margin-top:3px}
+.insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ins{border-radius:var(--border-radius-md);padding:12px 14px}
+.ins-blue{background:#e6f1fb}
+.ins-green{background:#eaf3de}
+.ins-amber{background:#faeeda}
+.ins-red{background:#fcebeb}
+.ins-title{font-size:12px;font-weight:500;margin-bottom:5px}
+.ins-blue .ins-title{color:#0c447c}
+.ins-green .ins-title{color:#27500a}
+.ins-amber .ins-title{color:#633806}
+.ins-red .ins-title{color:#791f1f}
+.ins-body{font-size:11px;line-height:1.6}
+.ins-blue .ins-body{color:#185FA5}
+.ins-green .ins-body{color:#3B6D11}
+.ins-amber .ins-body{color:#854F0B}
+.ins-red .ins-body{color:#A32D2D}
+.verdict{background:#1a73e8;border-radius:var(--border-radius-lg);padding:16px 18px;margin-top:14px}
+.verdict-title{font-size:13px;font-weight:500;color:#fff;margin-bottom:8px}
+.verdict-body{font-size:11.5px;color:rgba(255,255,255,.9);line-height:1.7}
+.verdict-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.vtag{font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
+.footer{padding:12px 24px;text-align:center;font-size:10px;color:var(--color-text-tertiary);border-top:0.5px solid var(--color-border-tertiary);margin-top:4px}
+</style>
+
+<h2 class="sr-only">Dashboard tổng hợp hiệu suất quảng cáo kỹ thuật số bonbone — 3 kênh Facebook, Google Ads và Shopee, Q1-Q2 2026</h2>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <p class="hdr-title">bonbone — Digital Ads Dashboard</p>
+      <p class="hdr-sub">Tổng hợp 3 kênh · Facebook · Google Ads · Shopee · Kỳ báo cáo đa kỳ 2026</p>
+    </div>
+    <div style="text-align:right">
+      <p style="font-size:22px;font-weight:500;color:var(--color-text-primary)">41.298.442 ₫</p>
+      <p style="font-size:11px;color:var(--color-text-secondary)">Tổng chi tiêu 3 kênh</p>
+    </div>
+  </div>
+  <div class="hdr-badges">
+    <span class="badge badge-fb">Facebook · Jun 2026</span>
+    <span class="badge badge-gg">Google Ads · May–Jun 2026</span>
+    <span class="badge badge-sp">Shopee · Mar–Jun 2026</span>
+    <span class="badge badge-gray">Sản phẩm: Pro Hard Slim · Thin PF · Pita Coru · +10</span>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="sec-lbl">Tổng quan toàn kênh</p>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <p class="kpi-lbl">Tổng chi tiêu</p>
+      <p class="kpi-val">41,3M ₫</p>
+      <p class="kpi-sub">3 kênh cộng lại</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-lbl">Tổng lượt hiển thị</p>
+      <p class="kpi-val">1.887.450</p>
+      <p class="kpi-sub">FB + GG + Shopee</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-lbl">Tổng lượt click</p>
+      <p class="kpi-val">32.141</p>
+      <p class="kpi-sub">Across all channels</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-lbl">Doanh số Shopee</p>
+      <p class="kpi-val">77,8M ₫</p>
+      <span class="chip chip-up">ROAS 6.48x</span>
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <p class="kpi-lbl">FB · Chi tiêu</p>
+      <p class="kpi-val" style="font-size:17px">2,6M ₫</p>
+      <p class="kpi-sub">6,4% tổng budget</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-lbl">Google · Chi tiêu</p>
+      <p class="kpi-val" style="font-size:17px">26,6M ₫</p>
+      <p class="kpi-sub">64,5% tổng budget</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-lbl">Shopee · Chi tiêu</p>
+      <p class="kpi-val" style="font-size:17px">12,0M ₫</p>
+      <p class="kpi-sub">29,1% tổng budget</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-lbl">Chuyển đổi Shopee</p>
+      <p class="kpi-val" style="font-size:17px">141</p>
+      <span class="chip chip-up">ACOS 15,4%</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <p class="sec-lbl">Chi tiết từng kênh</p>
+  <div class="channel-grid">
+
+    <div class="ch-card ch-fb">
+      <div class="ch-head">
+        <div class="ch-icon ch-icon-fb">f</div>
+        <div>
+          <p class="ch-name ch-name-fb">Facebook Ads</p>
+          <p style="font-size:10px;color:#185FA5">Jun 2026 · Messenger Conversion</p>
+        </div>
+      </div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">Chi tiêu</span><span class="ch-metric-val ch-metric-val-fb">2.644.425 ₫</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">Lượt hiển thị</span><span class="ch-metric-val ch-metric-val-fb">20.111</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">Tiếp cận</span><span class="ch-metric-val ch-metric-val-fb">13.563</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">Lượt click</span><span class="ch-metric-val ch-metric-val-fb">578</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">CTR</span><span class="ch-metric-val ch-metric-val-fb">2,87%</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">CPC</span><span class="ch-metric-val ch-metric-val-fb">4.575 ₫</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">CPM</span><span class="ch-metric-val ch-metric-val-fb">131.491 ₫</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">Tin nhắn mới</span><span class="ch-metric-val ch-metric-val-fb">16</span></div>
+      <div class="ch-row ch-row-fb"><span class="ch-metric-lbl ch-metric-lbl-fb">Leads</span><span class="ch-metric-val ch-metric-val-fb">8</span></div>
+    </div>
+
+    <div class="ch-card ch-gg">
+      <div class="ch-head">
+        <div class="ch-icon ch-icon-gg">G</div>
+        <div>
+          <p class="ch-name ch-name-gg">Google Ads</p>
+          <p style="font-size:10px;color:#BA7517">May–Jun 2026 · GDN + SEM · 4 chiến dịch</p>
+        </div>
+      </div>
+      <div class="ch-row ch-row-gg"><span class="ch-metric-lbl ch-metric-lbl-gg">Chi tiêu</span><span class="ch-metric-val ch-metric-val-gg">26.643.705 ₫</span></div>
+      <div class="ch-row ch-row-gg"><span class="ch-metric-lbl ch-metric-lbl-gg">Lượt hiển thị</span><span class="ch-metric-val ch-metric-val-gg">1.794.279</span></div>
+      <div class="ch-row ch-row-gg"><span class="ch-metric-lbl ch-metric-lbl-gg">Lượt click</span><span class="ch-metric-val ch-metric-val-gg">29.690</span></div>
+      <div class="ch-row ch-row-gg"><span class="ch-metric-lbl ch-metric-lbl-gg">CTR</span><span class="ch-metric-val ch-metric-val-gg">1,65%</span></div>
+      <div class="ch-row ch-row-gg"><span class="ch-metric-lbl ch-metric-lbl-gg">CPC trung bình</span><span class="ch-metric-val ch-metric-val-gg">897 ₫</span></div>
+      <div class="ch-row ch-row-gg"><span class="ch-metric-lbl ch-metric-lbl-gg">Sản phẩm</span><span class="ch-metric-val ch-metric-val-gg">Pita Coru · Đai gối · Đai lưng</span></div>
+      <div class="ch-row ch-row-gg"><span class="ch-metric-lbl ch-metric-lbl-gg">Loại chiến dịch</span><span class="ch-metric-val ch-metric-val-gg">GDN + SEM + Demand Gen</span></div>
+    </div>
+
+    <div class="ch-card ch-sp">
+      <div class="ch-head">
+        <div class="ch-icon ch-icon-sp">S</div>
+        <div>
+          <p class="ch-name ch-name-sp">Shopee Ads</p>
+          <p style="font-size:10px;color:#993c1d">Mar–Jun 2026 · 13 sản phẩm · CPC tự động</p>
+        </div>
+      </div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">Chi tiêu</span><span class="ch-metric-val ch-metric-val-sp">12.010.312 ₫</span></div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">Doanh số</span><span class="ch-metric-val ch-metric-val-sp">77.845.103 ₫</span></div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">ROAS trung bình</span><span class="ch-metric-val ch-metric-val-sp">6,48x</span></div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">ACOS</span><span class="ch-metric-val ch-metric-val-sp">15,4%</span></div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">Lượt xem</span><span class="ch-metric-val ch-metric-val-sp">73.060</span></div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">Lượt click</span><span class="ch-metric-val ch-metric-val-sp">1.873</span></div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">Chuyển đổi</span><span class="ch-metric-val ch-metric-val-sp">141</span></div>
+      <div class="ch-row ch-row-sp"><span class="ch-metric-lbl ch-metric-lbl-sp">Chi phí/chuyển đổi</span><span class="ch-metric-val ch-metric-val-sp">85.179 ₫</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <p class="sec-lbl">Biểu đồ so sánh</p>
+  <div class="charts-row">
+    <div class="chart-card">
+      <p class="chart-title">Phân bổ ngân sách theo kênh</p>
+      <p class="chart-sub">Tỷ lệ % chi tiêu trên tổng 41,3M ₫</p>
+      <div class="legend">
+        <span class="leg"><span class="leg-dot" style="background:#185FA5"></span>Facebook 6,4%</span>
+        <span class="leg"><span class="leg-dot" style="background:#BA7517"></span>Google 64,5%</span>
+        <span class="leg"><span class="leg-dot" style="background:#D85A30"></span>Shopee 29,1%</span>
+      </div>
+      <div style="position:relative;height:210px"><canvas id="c1" role="img" aria-label="Biểu đồ tròn phân bổ ngân sách: Facebook 6.4%, Google 64.5%, Shopee 29.1%">Facebook 6.4%, Google 64.5%, Shopee 29.1%</canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <p class="chart-title">So sánh chi tiêu & hiệu quả</p>
+      <p class="chart-sub">Chi tiêu (M₫) và CPC (nghìn ₫) theo kênh</p>
+      <div class="legend">
+        <span class="leg"><span class="leg-dot" style="background:#185FA5"></span>Chi tiêu (M₫)</span>
+        <span class="leg"><span class="leg-dot" style="background:#1D9E75" style="background:#1D9E75"></span>CPC (K₫)</span>
+      </div>
+      <div style="position:relative;height:210px"><canvas id="c2" role="img" aria-label="So sánh chi tiêu và CPC của 3 kênh">Facebook: 2.6M / 4.6K; Google: 26.6M / 0.9K; Shopee: 12M / 6.4K</canvas></div>
+    </div>
+  </div>
+
+  <div style="height:14px"></div>
+
+  <div class="chart-card">
+    <p class="chart-title">ROAS từng sản phẩm trên Shopee (10/03 – 10/06/2026)</p>
+    <p class="chart-sub">Dưới 1.0x = lỗ · 1–3x = hòa vốn · Trên 3x = có lợi nhuận</p>
+    <div style="position:relative;height:360px"><canvas id="c3" role="img" aria-label="Biểu đồ ngang ROAS từng sản phẩm Shopee. Achilles Tendon Up cao nhất 32.84x, Free Supporter Am thấp nhất 0.9x">ROAS by product: Achilles 32.84, Pro Hard Slim x3 10.69, Pita Coru 7.91, Anti-Hunch 6.63, Pro Hard Slim x4 6.48, Standard Elbow 5.96, Thin PF x5 6.37, Thin PF x6 4.99, Wrist Bandage 4.89, Wrist Guard 4.85, Fit Knee 2.72, Neck 1.10, Free Supporter 0.90</canvas></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <p class="sec-lbl">Top & bottom sản phẩm Shopee theo ROAS</p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th style="text-align:left;width:36%">Sản phẩm</th>
+        <th>Chi tiêu (₫)</th>
+        <th>Doanh số (₫)</th>
+        <th>ROAS</th>
+        <th>Trạng thái</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Pro Hard Slim [3]</td><td>2.467.774</td><td>26.373.000</td><td style="color:#27500a;font-weight:500">10,69x</td><td style="color:#27500a">Đã dừng</td></tr>
+      <tr><td>Achilles Tendon Up</td><td>135.307</td><td>4.444.000</td><td style="color:#27500a;font-weight:500">32,84x</td><td style="color:#1a73e8">Đang chạy</td></tr>
+      <tr><td>Pita Coru</td><td>992.910</td><td>7.849.000</td><td style="color:#27500a;font-weight:500">7,91x</td><td style="color:#27500a">Đã dừng</td></tr>
+      <tr><td>Pro Hard Slim [4]</td><td>772.800</td><td>5.008.000</td><td style="color:#27500a;font-weight:500">6,48x</td><td style="color:#1a73e8">Đang chạy</td></tr>
+      <tr><td>Thin PF Cross Belt [6]</td><td>681.444</td><td>3.401.834</td><td style="color:#854F0B;font-weight:500">4,99x</td><td style="color:#1a73e8">Đang chạy</td></tr>
+      <tr><td>Wrist Bandage</td><td>477.068</td><td>2.334.298</td><td style="color:#854F0B;font-weight:500">4,89x</td><td style="color:#1a73e8">Đang chạy</td></tr>
+      <tr><td>Fit Knee [3]</td><td>1.286.076</td><td>3.493.000</td><td style="color:#854F0B;font-weight:500">2,72x</td><td style="color:#27500a">Đã dừng</td></tr>
+      <tr><td>Free Supporter Am</td><td>701.996</td><td>634.000</td><td style="color:#791f1f;font-weight:500">0,90x</td><td style="color:#27500a">Đã dừng</td></tr>
+      <tr><td>Neck Supporter</td><td>624.985</td><td>687.000</td><td style="color:#791f1f;font-weight:500">1,10x</td><td style="color:#27500a">Đã dừng</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <p class="sec-lbl">Nhận xét & đề xuất cho ban lãnh đạo</p>
+  <div class="insights-grid">
+    <div class="ins ins-green">
+      <p class="ins-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Shopee là kênh sinh lời tốt nhất</p>
+      <p class="ins-body">ROAS 6,48x và ACOS 15,4% là chỉ số xuất sắc. Mỗi 1₫ bỏ ra thu về 6,48₫. Đặc biệt Achilles Tendon Up đạt ROAS 32,84x — nên tăng mạnh ngân sách cho sản phẩm này ngay.</p>
+    </div>
+    <div class="ins ins-amber">
+      <p class="ins-title"><i class="ti ti-coin" aria-hidden="true"></i> Google chiếm 64,5% ngân sách</p>
+      <p class="ins-body">Với CPC chỉ 897₫ và lượng click 29.690, Google tạo lưu lượng lớn nhất. Tuy nhiên cần đối chiếu với doanh số thực để tính ROAS — hiện chưa có dữ liệu chuyển đổi đầy đủ từ Google.</p>
+    </div>
+    <div class="ins ins-blue">
+      <p class="ins-title"><i class="ti ti-message" aria-hidden="true"></i> Facebook: CPM cao, hiệu quả tin nhắn khá</p>
+      <p class="ins-body">CPM 131.491₫ cao so với chuẩn. CTR 2,87% tốt. Chi phí/liên hệ nhắn tin ~165K₫ cần cân nhắc so với giá trị đơn hàng Pro Hard Slim (~600–700K). Tiếp tục test creative mới.</p>
+    </div>
+    <div class="ins ins-red">
+      <p class="ins-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> 3 sản phẩm Shopee lỗ hoặc hòa vốn</p>
+      <p class="ins-body">Free Supporter Am (ROAS 0,90x) và Neck Supporter (1,10x) đang lỗ quảng cáo — đúng đắn khi đã dừng. Fit Knee (2,72x) cần tối ưu thêm trước khi tái kích hoạt.</p>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <p class="verdict-title">Kết luận & hướng hành động ưu tiên</p>
+    <p class="verdict-body">Tổng ngân sách 41,3M₫ được phân bổ chủ yếu cho Google (64,5%) và Shopee (29,1%). Shopee là kênh có thể đo lường ROI rõ nhất với doanh số 77,8M₫ — tỷ suất sinh lời cao. Cần bổ sung pixel tracking và chuyển đổi cho Google để có bức tranh đầy đủ hơn về hiệu quả thực. Facebook đang chạy mục tiêu brand/messenger — phù hợp nếu xem là kênh xây dựng nhận diện, không kỳ vọng ROAS trực tiếp.</p>
+    <div class="verdict-tags">
+      <span class="vtag">Tăng: Shopee Achilles + Pro Hard Slim [4]</span>
+      <span class="vtag">Theo dõi: Google conversion tracking</span>
+      <span class="vtag">Tối ưu: FB creative + CPM</span>
+      <span class="vtag">Dừng: Free Supporter Am, Neck</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">bonbone · BIOMEQ Corp · Digital Ads Dashboard · Dữ liệu tổng hợp từ FB Ads, Google Ads, Shopee Ads · 11/06/2026</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const gc = v => v >= 1e6 ? (v/1e6).toFixed(1)+'M' : v >= 1e3 ? (v/1e3).toFixed(0)+'k' : v;
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const grid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+const tickC = isDark ? '#888780' : '#73726c';
+const tickF = {size:10};
+
+new Chart(document.getElementById('c1'),{
+  type:'doughnut',
+  data:{
+    labels:['Facebook','Google Ads','Shopee Ads'],
+    datasets:[{
+      data:[2644425,26643705,12010312],
+      backgroundColor:['#185FA5','#BA7517','#D85A30'],
+      borderWidth:3,
+      borderColor: isDark ? '#2c2c2a' : '#fff'
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    cutout:'58%',
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:d=>' '+d.label+': '+d.raw.toLocaleString('vi-VN')+'₫ ('+((d.raw/41298442)*100).toFixed(1)+'%)'}}
+    }
+  }
+});
+
+new Chart(document.getElementById('c2'),{
+  type:'bar',
+  data:{
+    labels:['Facebook','Google Ads','Shopee Ads'],
+    datasets:[
+      {label:'Chi tiêu (M₫)',data:[2.6,26.6,12.0],backgroundColor:['#185FA5','#BA7517','#D85A30'],borderRadius:4},
+      {label:'CPC (K₫)',data:[4.6,0.9,6.4],backgroundColor:['rgba(24,95,165,0.35)','rgba(186,117,23,0.35)','rgba(216,90,48,0.35)'],borderRadius:4,borderDash:[4,2]}
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:grid},ticks:{color:tickC,font:tickF}},
+      y:{grid:{color:grid},ticks:{color:tickC,font:tickF,callback:v=>v+'M/K'}}
+    }
+  }
+});
+
+const shopeeProducts = [
+  'Achilles Tendon Up','Pro Hard Slim [3]','Anti-Hunch [3]',
+  'Pro Hard Slim [4]','Standard Elbow','Thin PF [5]',
+  'Thin PF [6]','Wrist Bandage','Wrist Guard',
+  'Fit Knee [3]','Neck Supporter','Free Supporter'
+];
+const shopeeRoas = [32.84,10.69,6.63,6.48,5.96,6.37,4.99,4.89,4.85,2.72,1.10,0.90];
+const roasColors = shopeeRoas.map(r => r >= 5 ? '#1D9E75' : r >= 3 ? '#BA7517' : '#E24B4A');
+
+new Chart(document.getElementById('c3'),{
+  type:'bar',
+  data:{
+    labels:shopeeProducts,
+    datasets:[{
+      label:'ROAS',
+      data:shopeeRoas,
+      backgroundColor:roasColors,
+      borderRadius:3
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true, maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:d=>' ROAS: '+d.raw+'x'}}
+    },
+    scales:{
+      x:{
+        grid:{color:grid},
+        ticks:{color:tickC,font:tickF,callback:v=>v+'x'},
+        min:0,
+        afterDataLimits(scale){scale.max=Math.ceil(scale.max*1.1)}
+      },
+      y:{grid:{display:false},ticks:{color:tickC,font:{size:10.5}}}
+    }
+  }
+});
+</script>
